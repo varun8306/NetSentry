@@ -78,4 +78,4 @@ NetSentry/
 
 ## License
 
-MIT — add a `LICENSE` file before publishing a public release.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
