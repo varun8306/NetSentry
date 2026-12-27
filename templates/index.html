@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSentry | Network Security Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><div><strong>NetSentry</strong><small>NETWORK DEFENSE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="/"><span>▦</span> Overview</a>
+    <a class="nav-item" href="#devices"><span>⌘</span> Devices</a>
+    <a class="nav-item" href="#traffic"><span>⌁</span> Traffic Monitor</a>
+    <a class="nav-item" href="#alerts"><span>⚑</span> Security Alerts</a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Local engine <b>Standby</b><small>v0.1.0 · Local instance</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">NETWORK OPERATIONS / OVERVIEW</p><h1>Security Overview</h1></div>
+      <div class="top-actions"><span class="pill"><i></i> API <b id="api-status">Checking</b></span><span class="avatar">NS</span></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow light">NETSENTRY MONITORING CONSOLE</p><h2>Visibility starts here.</h2><p>Your network activity, device inventory and security events in one place.</p></div>
+      <div class="welcome-icon">⌁</div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric"><div class="metric-top"><span>DISCOVERED DEVICES</span><span class="metric-icon">⌘</span></div><strong id="device-count">—</strong><small>Known network assets</small></article>
+      <article class="metric"><div class="metric-top"><span>OPEN ALERTS</span><span class="metric-icon warning">⚑</span></div><strong id="alert-count">—</strong><small>Require review</small></article>
+      <article class="metric"><div class="metric-top"><span>TRAFFIC EVENTS</span><span class="metric-icon">⌁</span></div><strong id="event-count">—</strong><small>Recorded metadata events</small></article>
+      <article class="metric"><div class="metric-top"><span>MONITORING ENGINE</span><span class="metric-icon">◉</span></div><strong class="engine" id="engine-status">Standby</strong><small>Capture is not running</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel" id="devices">
+        <div class="panel-heading"><div><p class="eyebrow">ASSET INVENTORY</p><h3>Network devices</h3></div><span class="tag">LATEST</span></div>
+        <div class="table-wrap"><table><thead><tr><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>HOSTNAME</th><th>TYPE</th></tr></thead><tbody id="device-table"><tr><td colspan="4" class="empty">No devices recorded yet.</td></tr></tbody></table></div>
+      </article>
+      <article class="panel" id="alerts">
+        <div class="panel-heading"><div><p class="eyebrow">THREAT INTELLIGENCE</p><h3>Recent alerts</h3></div><span class="tag">LATEST 20</span></div>
+        <div id="alert-list" class="alert-list"><p class="empty">No alerts recorded yet.</p></div>
+      </article>
+    </section>
+
+    <section class="panel traffic-panel" id="traffic">
+      <div class="panel-heading"><div><p class="eyebrow">NETWORK TELEMETRY</p><h3>Traffic monitor</h3></div><span class="tag neutral">PHASE 4</span></div>
+      <div class="placeholder"><div class="pulse">⌁</div><strong>Traffic analytics coming in Phase 4</strong><p>Passive metadata collection will be added after device inventory and permissions are configured.</p></div>
+    </section>
+    <footer>NetSentry · Educational security monitoring project · Use only with authorization.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
