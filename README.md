@@ -1,132 +1,176 @@
 🛡️ NetSentry
-Network Discovery & Device Intelligence Dashboard
+Network Discovery & Device Inventory Dashboard
 
-Version: 0.3.0
-Platform: Python | Flask | SQLite | Android Termux
+<p align="center">
+A lightweight network discovery and device inventory platform built with Python and Flask.
+</p>
 
-NetSentry is a lightweight network discovery and device inventory application designed to help users understand and monitor devices visible on their local network.
+<p align="center">
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-Web_Framework-black?logo=flask)
+![SQLite](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Linux-green)
+![Version](https://img.shields.io/badge/Version-0.3.0-orange)
+</p>
 
-It provides a web-based dashboard, network information, device inventory, and discovery status through a simple Flask application.
+📌 Overview
 
-✨ Features
-Network interface information
-Local IP address detection
-Subnet and default gateway detection where available
-Passive network neighbor discovery
-Device inventory management
-SQLite database storage
-First-seen and last-seen device tracking
-Flask REST API
-Web-based dashboard
-Android Termux support
-📱 Platform Support
-Android (Termux)
-Linux
-Python 3
+NetSentry is a lightweight network discovery and device inventory application designed to provide visibility into devices observable on a local network.
+
+Built using Python, Flask, and SQLite, NetSentry provides a web-based dashboard for viewing network information, discovering visible devices through passive neighbor-table inspection, and maintaining device inventory records.
+
+The project is designed to run on Android through Termux as well as Linux environments.
+
+✨ Key Features
+Feature	Description
+🌐 Network Information	Displays available network interface information
+📡 Network Discovery	Passive discovery using OS neighbor tables
+💻 Device Inventory	Maintains records of discovered devices
+🗄️ SQLite Database	Stores device information locally
+📊 Dashboard	Web-based interface for network visibility
+🔌 REST API	Provides endpoints for network and device information
+📱 Termux Support	Runs on Android using Termux
+🧪 Testing	Includes API tests
+🛠️ Technology Stack
+Backend: Python, Flask
+Frontend: HTML, CSS, JavaScript
+Database: SQLite
+Network Information: Linux networking interfaces and neighbor tables
+Environment: Android Termux and Linux
 📂 Project Structure
 text
 NetSentry/
-├── app.py
-├── database.py
-├── discovery.py
-├── requirements.txt
-├── README.md
-├── netsentry.db
+│
+├── app.py                  # Flask application
+├── database.py             # Database management
+├── discovery.py            # Network discovery logic
+├── requirements.txt        # Python dependencies
+├── README.md               # Project documentation
+├── LICENSE                 # License
+│
 ├── static/
 │   ├── css/
-│   │   └── style.css
+│   │   └── style.css       # Dashboard styling
 │   └── js/
-│       └── dashboard.js
+│       └── dashboard.js   # Dashboard functionality
+│
 ├── templates/
-│   └── index.html
+│   └── index.html          # Main dashboard
+│
 └── tests/
-    └── test_api.py
+    └── test_api.py         # API tests
 
-⚙️ Installation on Android (Termux)
-1. Update packages
+📲 Installation
+Android (Termux)
+
+Step 1 — Update packages
+
 bash
 pkg update && pkg upgrade -y
 
-2. Install dependencies
-bash
-pkg install python iproute2 git -y
 
-3. Clone the repository
+Step 2 — Install required packages
+
+bash
+pkg install python git iproute2 -y
+
+
+Step 3 — Clone the repository
+
 bash
 git clone https://github.com/varun8306/NetSentry.git
 
-4. Enter the project
+
+Step 4 — Enter the project directory
+
 bash
 cd NetSentry
 
-5. Install Python requirements
+
+Step 5 — Install Python dependencies
+
 bash
 pip install -r requirements.txt
 
-6. Start NetSentry
+
+Step 6 — Launch NetSentry
+
 bash
 python app.py
 
+🌍 Access Dashboard
 
-Open the following address in your phone browser:
+Open Chrome or another browser on the same phone:
 
+text
 http://127.0.0.1:5000
 
-🔌 API Endpoints
-Method	Endpoint	Description
-GET	/api/network/interfaces	Network interfaces
-GET	/api/network/local	Local network information
-POST	/api/network/discover	Passive device discovery
-GET	/api/network/status	Discovery status
-GET	/api/devices	Device inventory
-GET	/api/devices/<id>	Device details
-GET	/api/summary	Dashboard statistics
-🧪 Testing
+🔌 API Documentation
+Method	Endpoint	Function
+GET	/api/network/interfaces	Retrieve network interfaces
+GET	/api/network/local	Retrieve local IP and network information
+POST	/api/network/discover	Import visible neighbor-table entries
+GET	/api/network/status	Retrieve discovery status
+GET	/api/devices	List inventoried devices
+GET	/api/devices/<id>	Retrieve device details
+GET	/api/summary	Retrieve dashboard statistics
+🧪 Running Tests
 
-Install the dependencies:
+Install project dependencies:
 
 bash
 pip install -r requirements.txt
 
 
-Run tests:
+Execute tests:
 
 bash
 python -m pytest -q
 
 🔐 Security & Privacy
 
-NetSentry Phase 2 uses passive discovery based on entries already available in the operating system's neighbor table.
+NetSentry Phase 2 uses passive network discovery.
 
-It does not perform unauthorized network access.
-It does not actively scan or probe subnet hosts.
-Device visibility depends on Android and network permissions.
-MAC addresses may be unavailable or randomized.
-Missing neighbor entries do not necessarily mean a device is offline.
+Reads entries already available in the operating system's neighbor table.
+Does not actively ping, port-scan, or probe subnet hosts.
+Stores inventory information in a local SQLite database.
+Network visibility depends on operating system and network restrictions.
+Missing neighbor entries do not necessarily indicate that a device is offline.
 
-Use NetSentry only on networks you own or have explicit authorization to monitor.
+Important: Use this application only on networks you own or have explicit authorization to monitor.
 
-The Flask development server should remain bound to localhost during testing.
+Keep the Flask development server bound to localhost during testing.
 
-🚀 Future Development
+🚀 Roadmap
 
-Potential improvements include:
+Potential future improvements:
 
-Enhanced device inventory
-Device identification
-Historical network activity
+Enhanced device identification
+Historical device activity
+Device inventory export
 Improved dashboard analytics
-Exportable device reports
-Additional platform support
+Additional network information
+Expanded automated testing
+🤝 Contributions
+
+Suggestions, bug reports, and improvements are welcome.
+
+You can contribute by opening an issue or submitting a pull request.
+
 👨‍💻 Developer
 
-GitHub: https://github.com/varun8306
+Varun8306
 
-Project: NetSentry
+GitHub: @varun8306
+
+Project Repository: NetSentry
 
 📄 License
 
-See the LICENSE file.
+This project is distributed under the license included in the repository. See LICENSE for details.
 
-NetSentry — Understand Your Network.
-
+<p align="center">
+**NetSentry**
+<br/>
+*Understand Your Network. Monitor Your Devices.*
+</p>
