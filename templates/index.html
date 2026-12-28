@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSentry | Network Security Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><div><strong>NetSentry</strong><small>NETWORK DEFENSE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="/">▦ &nbsp; Overview</a>
+    <a class="nav-item" href="#devices">⌘ &nbsp; Devices</a>
+    <a class="nav-item" href="#network">⌁ &nbsp; Network</a>
+    <a class="nav-item" href="#alerts">⚑ &nbsp; Security Alerts</a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Local engine <b>Passive</b><small>v0.2.0 · Local instance</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">NETWORK OPERATIONS / OVERVIEW</p><h1>Security Overview</h1></div>
+      <div class="top-actions"><span class="pill">API <b id="api-status">Checking</b></span></div>
+    </header>
+    <section class="welcome">
+      <div><p class="eyebrow light">NETSENTRY MONITORING CONSOLE</p><h2>Visibility starts here.</h2>
+      <p>Discover and maintain an inventory of devices on your authorized local network.</p></div>
+      <button id="discover-button" class="discover-button">↻ Discover devices</button>
+    </section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-top"><span>DISCOVERED DEVICES</span></div><strong id="device-count">—</strong><small>Known network assets</small></article>
+      <article class="metric"><div class="metric-top"><span>ACTIVE / OBSERVED</span></div><strong id="active-count">—</strong><small>Seen in neighbor table</small></article>
+      <article class="metric"><div class="metric-top"><span>OPEN ALERTS</span></div><strong id="alert-count">—</strong><small>Require review</small></article>
+      <article class="metric"><div class="metric-top"><span>DISCOVERY MODE</span></div><strong class="engine" id="engine-status">Passive</strong><small>Neighbor cache only</small></article>
+    </section>
+    <section class="panel" id="network">
+      <div class="panel-heading"><div><p class="eyebrow">NETWORK CONFIGURATION</p><h3>Local network</h3></div><span class="tag">DEVICE VIEW</span></div>
+      <div class="network-grid">
+        <div><small>LOCAL IPv4</small><strong id="local-ip">—</strong></div>
+        <div><small>INTERFACE</small><strong id="interface-name">—</strong></div>
+        <div><small>GATEWAY</small><strong id="gateway">—</strong></div>
+        <div><small>SUBNET</small><strong id="subnet">—</strong></div>
+      </div>
+      <p class="hint" id="network-note">Network details are detected on a best-effort basis.</p>
+    </section>
+    <section class="panel" id="devices">
+      <div class="panel-heading"><div><p class="eyebrow">ASSET INVENTORY</p><h3>Network devices</h3></div><span class="tag">SQLITE</span></div>
+      <div class="table-wrap"><table><thead><tr><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>HOSTNAME</th><th>STATUS</th><th>LAST SEEN</th></tr></thead>
+      <tbody id="device-table"><tr><td colspan="5" class="empty">No devices recorded yet. Run discovery.</td></tr></tbody></table></div>
+    </section>
+    <section class="panel" id="alerts"><div class="panel-heading"><div><p class="eyebrow">THREAT INTELLIGENCE</p><h3>Recent alerts</h3></div></div><div id="alert-list" class="empty">No alerts recorded yet.</div></section>
+    <footer>NetSentry · Educational security monitoring · Authorized networks only.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body></html>
